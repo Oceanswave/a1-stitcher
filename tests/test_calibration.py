@@ -104,6 +104,21 @@ def test_blank_reference_has_actionable_error():
         cube_features(np.zeros((64, 128, 3), np.uint8), size=64)
 
 
+@pytest.mark.parametrize(
+    "empty_desc", [None, np.empty((0, 128), np.float32)], ids=["opencv-5.0", "opencv-5.1"]
+)
+def test_featureless_faces_handle_both_sift_conventions(monkeypatch, empty_desc):
+    import cv2
+
+    class FeaturelessSift:
+        def detectAndCompute(self, image, mask):
+            return (), empty_desc
+
+    monkeypatch.setattr(cv2, "SIFT_create", lambda **kwargs: FeaturelessSift())
+    with pytest.raises(StitchError, match="texture"):
+        cube_features(np.zeros((64, 128, 3), np.uint8), size=64)
+
+
 def test_spherical_feature_match_recovers_known_yaw():
     import cv2
 
