@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Treat an empty SIFT descriptor array (OpenCV 5.1) like `None` (OpenCV 5.0) when
+  extracting reference cube-face features, so a featureless reference raises the
+  actionable "Insufficient reference texture" error instead of an `IndexError`.
 - Recover recorded X5 V6 lens/accessory parameter candidates and exposure-clock
   evidence with `recorded-calibration`, including source identity and parameter
   fingerprints. Add explicit `--lens`/`--pixel` and `--ray` diagnostics applying an independently

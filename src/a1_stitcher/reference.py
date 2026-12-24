@@ -46,7 +46,8 @@ def cube_features(sphere, size=640):
             borderMode=cv2.BORDER_WRAP,
         )
         points, desc = sift.detectAndCompute(flat, None)
-        if desc is None:
+        # OpenCV < 5.1 returns None for a featureless face; 5.1 returns an empty (0, 128) array.
+        if desc is None or len(desc) == 0:
             continue
         xy = np.array([point.pt for point in points])
         rays = (
